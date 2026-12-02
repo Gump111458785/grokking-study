@@ -16,3 +16,16 @@
 - **你是否修改或否决了 Agent 的方案 / 需要决定的事项**：
   - 开工前由你拍板确认了 4 项 `PLAN.md` 未指定的架构与实现细节。
   - 待检查点 0 确认：是否进入 Phase 1（按 MPS 跑 3 个基线种子，每个 100,000 步）。
+
+## 2026-12-02 · Phase 1：基线复现（E1）
+
+- **做了什么**：
+  1. 在 MPS 后端运行基线配置（`wd = 1.0`，`train_frac = 0.3`，`max_steps = 100,000`，`float32`）的 3 个种子（`seed = 0, 1, 2`），同时按对数间隔各保存了 40 个检查点（含 `step 0` 和 `final.pt` 共 41 个文件）供后续 Phase 3 使用。
+  2. 核对 3 组 `metrics.jsonl` 日志完整性（各 1001 行，无 NaN）并计算延迟指标 `t_train`、`t_test`、`Δ`。
+  3. 编写统一样式模块 [scripts/common_plot.py](scripts/common_plot.py) 与独立绘图脚本 [scripts/plot_e1_baseline.py](scripts/plot_e1_baseline.py)，生成并检查 [figures/e1_baseline_curves.pdf](figures/e1_baseline_curves.pdf) 与 [figures/e1_baseline_curves.png](figures/e1_baseline_curves.png)。
+  4. 验证 `src/sweep.py --dry-run` 已自动识别并复用 Phase 1 完成的 3 次基线运行（`reused/skipped=3, pending=87`）。
+- **遇到的问题及解决方式**：
+  1. **Matplotlib 负号字形缺失**：`Hiragino Sans GB` 缺少 Unicode 负号 `\u2212`，导致对数纵轴刻度出现 `10^{¤1}` 占位符。将 [scripts/common_plot.py](scripts/common_plot.py) 首选字体调整为 `PingFang HK`（同时配置 `mathtext.fontset: dejavusans` 与 `MPLCONFIGDIR` 导入顺序）并重新生成图表，检查确认负号与中文均显示正常。
+  2. **MPS 多进程并发吞吐下降**：3 个 MPS 进程同时运行时单进程耗时从单卡独占的 `29.36 ms/step` 降至 `135.3–139.3 ms/step`（3 进程合计吞吐反而不如单进程串行调度），已记录到后续 Phase 2 调度评估中。
+- **你是否修改或否决了 Agent 的方案 / 需要决定的事项**：
+  - 待检查点 1 确认：三组基线均在 3200–3700 步发生测试准确率跃升，请确认是否通过检查点 1 并进入 Phase 2（或决定 Phase 2 90 次运行是在本机运行还是迁移至 CUDA 服务器运行）。

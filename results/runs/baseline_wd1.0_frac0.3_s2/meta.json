@@ -1,0 +1,19 @@
+{
+  "run_id": "baseline_wd1.0_frac0.3_s2",
+  "status": "completed",
+  "device": "mps",
+  "param_count": 422755,
+  "n_train": 2823,
+  "n_test": 6586,
+  "started_at": "2026-12-02T10:25:26.803489+00:00",
+  "completed_at": "2026-12-02T14:18:31.063582+00:00",
+  "wall_time_sec": 13895.873416166,
+  "ms_per_step": 138.95873416166,
+  "t_train": 100,
+  "t_test": 3300,
+  "delta": 3200,
+  "grokked": true,
+  "final_train_acc": 1.0,
+  "final_test_acc": 1.0,
+  "final_step": 100000
+}
