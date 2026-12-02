@@ -1,0 +1,19 @@
+{
+  "run_id": "smoke_cpu_s0",
+  "status": "completed",
+  "device": "cpu",
+  "param_count": 422755,
+  "n_train": 2823,
+  "n_test": 6586,
+  "started_at": "2026-12-02T09:29:07.275803+00:00",
+  "completed_at": "2026-12-02T09:33:33.652716+00:00",
+  "wall_time_sec": 266.35605416699997,
+  "ms_per_step": 133.17802708349998,
+  "t_train": 100,
+  "t_test": null,
+  "delta": null,
+  "grokked": false,
+  "final_train_acc": 0.28444916009902954,
+  "final_test_acc": 0.014576374553143978,
+  "final_step": 2000
+}

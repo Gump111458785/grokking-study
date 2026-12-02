@@ -1,0 +1,9 @@
+{
+  "run_id": "smoke_mps_s0",
+  "status": "running",
+  "device": "mps",
+  "param_count": 422755,
+  "n_train": 2823,
+  "n_test": 6586,
+  "started_at": "2026-12-02T09:33:09.909007+00:00"
+}
