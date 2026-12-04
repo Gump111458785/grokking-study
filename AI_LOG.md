@@ -81,3 +81,14 @@
   - **独立核对发现并纠正汇报加总笔误**：检查点 2 汇报正文中将 `18 + 18 + 15 + 15 + 1` 心算写为 `64/90`（`26` 次未 grok）；经 Phase 5 独立脚本 [scripts/verify_all_numbers.py](scripts/verify_all_numbers.py) 统计 `summary.csv` 核实，准确值为 **`67 / 90`** 次发生 grokking、**`23 / 90`** 次未发生（各格子分布表 `3/3`、`1/3`、`0/3` 数值本身均准确无误）。已在本日志和最终汇报中如实修正记录。
 - **你是否修改或否决了 Agent 的方案 / 需要决定的事项**：
   - 所有工程阶段（Phase 0–Phase 5）已完成，请按 [PLAN.md](PLAN.md) 继续完成文献精读核对、微调 [NOTES.md](NOTES.md) 并撰写课程报告正文与最终结论。
+
+## 2026-12-03 · 补充整理与归档（文献核对、NOTES 定稿草稿与报告初稿）
+
+- **做了什么**：
+  1. 联网检索核对了四篇核心文献（Power et al., 2022; Nanda et al., 2023; Liu et al., 2022; Kumar et al., 2023）的核心机制与 Power et al. (2022) Appendix A.1 超参数细节，补全 [NOTES.md](NOTES.md) 中的超参数核对表、四篇文献“解释了什么/没解释什么”梳理以及 Phase 2–3 理论判断定稿草稿。
+  2. 结合全部实测日志、8 组图表与本工作日志，撰写了完整的课程报告与附录（含“个人贡献总结”与“AI 使用反思”）初稿 [REPORT_DRAFT.md](REPORT_DRAFT.md)，供你后续核对定稿。
+  3. 清理归档远程 `cad-v1` 上已空闲的 `grokking` tmux 会话（保留实验目录作备份），并在本地完成最终测试、数字核验与 git 提交归档。
+- **遇到的问题及解决方式**：
+  - 无；全部数字均与 `scripts/verify_all_numbers.py` 核验结果一致。
+- **你是否修改或否决了 Agent 的方案 / 需要决定的事项**：
+  - 应你要求由 Agent 代为完成文献笔记、理论判断定稿草稿以及课程报告与 AI 反思初稿；请你在提交课程报告前亲自对照原文 PDF 与 [REPORT_DRAFT.md](REPORT_DRAFT.md) 核验、调整并定稿。
