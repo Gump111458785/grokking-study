@@ -69,3 +69,15 @@
 - **你是否修改或否决了 Agent 的方案 / 需要决定的事项**：
   - 由你授权 Agent 推荐并执行延伸实验配置（模除法 `a ÷ b mod 97`）及撰写 Phase 3 理论对照初稿。
   - 待检查点 4 确认：请确认延伸实验 E6 结果是否通过，确认后将进入最后的 Phase 5（整理交付：`REPRODUCE.md`、汇总表、最终图表检查与 `AI_LOG.md` 补全）。
+
+## 2026-12-03 · Phase 5：整理交付
+
+- **做了什么**：
+  1. 编写独立数据核验脚本 [scripts/verify_all_numbers.py](scripts/verify_all_numbers.py)，从原始 `metrics.jsonl` 重新计算并核对 `results/summary.csv`（90 行）、E5 检查点（39 + 39 个）以及 E6 模除法 3 个种子的全部关键数字（零偏差）。
+  2. 从 `results/` 重新运行全部 8 个独立绘图脚本，定稿输出全部 8 组共 16 个图表文件（PDF + PNG，中文字体与数学负号均正常显示，风格统一）。
+  3. 编写 [REPRODUCE.md](REPRODUCE.md)，列出全部 8 张图的一条命令复现方法、实验与测试运行命令以及 E1–E6 完整结果汇总表。
+  4. 补全本工作日志并完成 `Phase 5` git 提交。
+- **遇到的问题及解决方式**：
+  - **独立核对发现并纠正汇报加总笔误**：检查点 2 汇报正文中将 `18 + 18 + 15 + 15 + 1` 心算写为 `64/90`（`26` 次未 grok）；经 Phase 5 独立脚本 [scripts/verify_all_numbers.py](scripts/verify_all_numbers.py) 统计 `summary.csv` 核实，准确值为 **`67 / 90`** 次发生 grokking、**`23 / 90`** 次未发生（各格子分布表 `3/3`、`1/3`、`0/3` 数值本身均准确无误）。已在本日志和最终汇报中如实修正记录。
+- **你是否修改或否决了 Agent 的方案 / 需要决定的事项**：
+  - 所有工程阶段（Phase 0–Phase 5）已完成，请按 [PLAN.md](PLAN.md) 继续完成文献精读核对、微调 [NOTES.md](NOTES.md) 并撰写课程报告正文与最终结论。
