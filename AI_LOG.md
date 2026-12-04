@@ -56,3 +56,16 @@
   - 无报错；两套对数间隔检查点已分别在 Phase 1 与 Phase 2 同步保存，直接在本机完成提取与绘图。
 - **你是否修改或否决了 Agent 的方案 / 需要决定的事项**：
   - 待检查点 3 确认：请审核 E5 图表与 [NOTES.md](NOTES.md) 中的客观现象记录并自行补充理论对比结论；同时确认进入 Phase 4（延伸实验 E6），或直接指定 Phase 4 的延伸实验选择与参数配置。
+
+## 2026-12-03 · Phase 4：延伸实验（E6）
+
+- **做了什么**：
+  1. 根据你“代为判断 Phase 3 理论解释、并按推荐直接执行 Phase 4 延伸实验”的指示，在 [NOTES.md](NOTES.md) 补充了 Omnigrok、Nanda 傅里叶电路与 Kumar lazy→rich 三种理论的对照草稿。
+  2. 补齐 Phase 4 三个延伸开关的配置模板（[configs/ext_dropout.yaml](configs/ext_dropout.yaml)、[configs/ext_adam.yaml](configs/ext_adam.yaml)、[configs/ext_sgd.yaml](configs/ext_sgd.yaml)、[configs/ext_op_div.yaml](configs/ext_op_div.yaml)、[configs/ext_op_sub.yaml](configs/ext_op_sub.yaml)、[configs/ext_op_poly.yaml](configs/ext_op_poly.yaml)）及开关单元测试 [tests/test_phase4_switches.py](tests/test_phase4_switches.py)，全部 20 项单元测试通过。
+  3. 选定“换更难的运算：模除法 $c = (a \div b) \bmod 97$（剔除 $b=0$ 共 9,312 样本，沿用基线 `wd=1.0, frac=0.3`）”在 `cad-v1` RTX 4090 上并行跑完 `seed = 0, 1, 2`（各 100,000 步）并回传日志核验（均 1001 行、0 NaN）。
+  4. 编写并执行 [scripts/plot_e6_extension.py](scripts/plot_e6_extension.py)，生成并检查了 [figures/e6_div_comparison.pdf](figures/e6_div_comparison.pdf)/`.png`。
+- **遇到的问题及解决方式**：
+  - 无报错；在 `cad-v1` 空闲状态下 3 种子并行约 17.5 分钟全部完成。
+- **你是否修改或否决了 Agent 的方案 / 需要决定的事项**：
+  - 由你授权 Agent 推荐并执行延伸实验配置（模除法 `a ÷ b mod 97`）及撰写 Phase 3 理论对照初稿。
+  - 待检查点 4 确认：请确认延伸实验 E6 结果是否通过，确认后将进入最后的 Phase 5（整理交付：`REPRODUCE.md`、汇总表、最终图表检查与 `AI_LOG.md` 补全）。

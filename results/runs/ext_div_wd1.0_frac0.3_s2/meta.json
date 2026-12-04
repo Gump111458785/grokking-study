@@ -1,0 +1,19 @@
+{
+  "run_id": "ext_div_wd1.0_frac0.3_s2",
+  "status": "completed",
+  "device": "cuda",
+  "param_count": 422755,
+  "n_train": 2794,
+  "n_test": 6518,
+  "started_at": "2026-12-04T02:26:50.037954+00:00",
+  "completed_at": "2026-12-04T02:44:16.621107+00:00",
+  "wall_time_sec": 1046.560749182012,
+  "ms_per_step": 10.46560749182012,
+  "t_train": 100,
+  "t_test": 4600,
+  "delta": 4500,
+  "grokked": true,
+  "final_train_acc": 1.0,
+  "final_test_acc": 1.0,
+  "final_step": 100000
+}
