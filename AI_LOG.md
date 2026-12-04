@@ -45,3 +45,14 @@
 - **你是否修改或否决了 Agent 的方案 / 需要决定的事项**：
   - 由你决定中途将 Phase 2 从本机 M5 迁移至 `cad-v1` RTX 4090 服务器并放入 `tmux` 运行。
   - 待检查点 2 确认：请查看相图与切片结果并记录第一版观察，确认后进入 Phase 3（机制分析 E5）。
+
+## 2026-12-03 · Phase 3：机制分析（E5）
+
+- **做了什么**：
+  1. 根据你“代写第一版观察并直接运行下一阶段”的指示，在 [NOTES.md](NOTES.md) 补充了 Phase 2 相图与 Phase 3 机制分析的纯客观现象初稿。
+  2. 编写 [src/analysis/e5_extract.py](src/analysis/e5_extract.py)，对 `baseline_wd1.0_frac0.3_s0`（会 grok）与 `grid_cuda_wd0.0_frac0.3_s0`（未 grok）各自保存的 39 个按对数间隔采样的模型检查点（`step 0`–`100,000`）进行全量评估，计算傅里叶稀疏度、Top-5 频率及 `k = 1..48` 频谱，输出 [results/e5_mechanism_metrics.json](results/e5_mechanism_metrics.json)。
+  3. 编写并执行两个独立绘图脚本 [scripts/plot_e5_mechanism_curves.py](scripts/plot_e5_mechanism_curves.py) 和 [scripts/plot_e5_embedding_spectrum.py](scripts/plot_e5_embedding_spectrum.py)，生成并核查了 [figures/e5_mechanism_curves.pdf](figures/e5_mechanism_curves.pdf)/`.png` 与 [figures/e5_embedding_spectrum.pdf](figures/e5_embedding_spectrum.pdf)/`.png`。
+- **遇到的问题及解决方式**：
+  - 无报错；两套对数间隔检查点已分别在 Phase 1 与 Phase 2 同步保存，直接在本机完成提取与绘图。
+- **你是否修改或否决了 Agent 的方案 / 需要决定的事项**：
+  - 待检查点 3 确认：请审核 E5 图表与 [NOTES.md](NOTES.md) 中的客观现象记录并自行补充理论对比结论；同时确认进入 Phase 4（延伸实验 E6），或直接指定 Phase 4 的延伸实验选择与参数配置。
