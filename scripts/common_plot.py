@@ -18,9 +18,9 @@ def setup_plot_style() -> None:
         {
             "font.family": "sans-serif",
             "font.sans-serif": [
-                "PingFang HK",
                 "STHeiti",
                 "Arial Unicode MS",
+                "PingFang HK",
                 "DejaVu Sans",
             ],
             "axes.unicode_minus": False,

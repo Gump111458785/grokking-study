@@ -29,3 +29,19 @@
   2. **MPS 多进程并发吞吐下降**：3 个 MPS 进程同时运行时单进程耗时从单卡独占的 `29.36 ms/step` 降至 `135.3–139.3 ms/step`（3 进程合计吞吐反而不如单进程串行调度），已记录到后续 Phase 2 调度评估中。
 - **你是否修改或否决了 Agent 的方案 / 需要决定的事项**：
   - 待检查点 1 确认：三组基线均在 3200–3700 步发生测试准确率跃升，请确认是否通过检查点 1 并进入 Phase 2（或决定 Phase 2 90 次运行是在本机运行还是迁移至 CUDA 服务器运行）。
+
+## 2026-12-03 · Phase 2：相图网格（E2–E4）
+
+- **做了什么**：
+  1. 先在本机 MacBook M5 上实测并发配置（`2×MPS` 有效约 `28.44 ms/step`）并启动 Phase 2 网格扫描；根据你随后“停掉本机、迁移到 `cad-v1` 服务器并放入 `tmux`”的指示，终止本机任务（保留已跑至 95,700 步的两组中断目录未删）。
+  2. 为 [src/sweep.py](src/sweep.py) 增加 `spawn` 进程上下文、`--run-prefix` 与 `--log-ckpt-runs` 支持，避免跨设备重跑覆盖已有目录；同步代码与 Phase 1 基线到 `cad-v1`（`10.30.41.183`，RTX 4090，`qwen-sft` 环境），完成 2000 步 CUDA 冒烟基准（`8.64 ms/step`）。
+  3. 在 `cad-v1` 的 `tmux` 会话 `grokking` 中以 `--device cuda --workers 4 --run-prefix grid_cuda2_` 跑完剩余 83 组（与先完成的 4 组 `grid_cuda_*` 及 Phase 1 的 3 组基线共同构成完整 90 组网格），并为 `grid_cuda_wd0.0_frac0.3_s0` 保存 40 个对数间隔检查点供 Phase 3 使用。
+  4. 将全部运行日志与 [results/summary.csv](results/summary.csv)（90 行数据 + 表头共 91 行）回传本地并逐一核验（每组均 1001 行、0 NaN、与重新计算的 `t_train`/`t_test`/`Δ` 完全一致）。
+  5. 编写并执行 4 个独立绘图脚本（[scripts/plot_e2_wd_slice.py](scripts/plot_e2_wd_slice.py)、[scripts/plot_e3_frac_slice.py](scripts/plot_e3_frac_slice.py)、[scripts/plot_e4_delta_heatmap.py](scripts/plot_e4_delta_heatmap.py)、[scripts/plot_e4_grok_count_heatmap.py](scripts/plot_e4_grok_count_heatmap.py)），输出 PDF 与 PNG 至 [figures/](figures/)。
+- **遇到的问题及解决方式**：
+  1. **SSH 别名 `cad-v1-proxy` 未定义**：`~/.ssh/config` 中无 `cad-v1-proxy` 且默认解析到 `198.18.1.241` 失败，改用配置文件中 `id_ed25519_cad_v1` 对应的 `10.30.41.183:22085` 成功连接 `cad-v1`（RTX 4090）。
+  2. **任务迁移至 `tmux` 不覆盖原则**：从 `nohup` 迁移到 `tmux` 会话 `grokking` 时，使用新的 `--run-prefix grid_cuda2_` 保留了此前已完成与中断的 `grid_cuda_*` 目录，`sweep.py` 自动跳过已完成项。
+  3. **简体汉字缺字警告**：`PingFang HK` 缺失“迟”字（U+8FDF），将 [scripts/common_plot.py](scripts/common_plot.py) 首选字体改为 `STHeiti`（后备 `Arial Unicode MS`）并重绘 E1–E4 全部图表，消除所有缺字警告。
+- **你是否修改或否决了 Agent 的方案 / 需要决定的事项**：
+  - 由你决定中途将 Phase 2 从本机 M5 迁移至 `cad-v1` RTX 4090 服务器并放入 `tmux` 运行。
+  - 待检查点 2 确认：请查看相图与切片结果并记录第一版观察，确认后进入 Phase 3（机制分析 E5）。

@@ -1,0 +1,19 @@
+{
+  "run_id": "grid_cuda2_wd0.1_frac0.7_s2",
+  "status": "completed",
+  "device": "cuda",
+  "param_count": 422755,
+  "n_train": 6586,
+  "n_test": 2823,
+  "started_at": "2026-12-03T13:16:58.955257+00:00",
+  "completed_at": "2026-12-03T14:15:51.140383+00:00",
+  "wall_time_sec": 3532.161729132058,
+  "ms_per_step": 35.32161729132058,
+  "t_train": 200,
+  "t_test": 8800,
+  "delta": 8600,
+  "grokked": true,
+  "final_train_acc": 1.0,
+  "final_test_acc": 1.0,
+  "final_step": 100000
+}

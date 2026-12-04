@@ -1,0 +1,9 @@
+{
+  "run_id": "grid_wd0.0_frac0.2_s1",
+  "status": "running",
+  "device": "mps",
+  "param_count": 422755,
+  "n_train": 1882,
+  "n_test": 7527,
+  "started_at": "2026-12-03T02:52:46.981502+00:00"
+}

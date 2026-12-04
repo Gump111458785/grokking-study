@@ -1,0 +1,9 @@
+{
+  "run_id": "grid_cuda_wd0.0_frac0.4_s0",
+  "status": "running",
+  "device": "cuda",
+  "param_count": 422755,
+  "n_train": 3764,
+  "n_test": 5645,
+  "started_at": "2026-12-03T08:28:46.416741+00:00"
+}

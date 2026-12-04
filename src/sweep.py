@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
@@ -87,6 +88,8 @@ def run_sweep(
     wds: tuple[float, ...] = DEFAULT_WDS,
     fracs: tuple[float, ...] = DEFAULT_FRACS,
     seeds: tuple[int, ...] = DEFAULT_SEEDS,
+    run_prefix: str = "grid_",
+    log_ckpt_runs: set[str] | None = None,
     dry_run: bool = False,
 ) -> None:
     """Execute the Phase 2 grid sweep, reusing completed runs and skipping finished ones."""
@@ -121,7 +124,9 @@ def run_sweep(
                 cfg["weight_decay"] = float(wd)
                 cfg["train_frac"] = float(frac)
                 cfg["seed"] = int(seed)
-                run_id = f"grid_wd{wd}_frac{frac}_s{seed}"
+                run_id = f"{run_prefix}wd{wd}_frac{frac}_s{seed}"
+                if log_ckpt_runs and run_id in log_ckpt_runs:
+                    cfg["save_log_checkpoints"] = True
                 tasks.append((cfg, run_id, threads_per_worker))
 
     print(
@@ -140,7 +145,8 @@ def run_sweep(
                 out = _worker_run(task)
                 print(f"[done] {rid} -> {out}")
         else:
-            with ProcessPoolExecutor(max_workers=workers) as pool:
+            ctx = mp.get_context("spawn")
+            with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as pool:
                 future_to_rid = {pool.submit(_worker_run, t): t[1] for t in tasks}
                 for fut in as_completed(future_to_rid):
                     rid = future_to_rid[fut]
@@ -173,6 +179,13 @@ def parse_args() -> argparse.Namespace:
         help="torch.set_num_threads per worker (set 1 for multi-process CPU runs).",
     )
     parser.add_argument("--device", type=str, default=None, help="Device override (cpu/mps/cuda).")
+    parser.add_argument("--run-prefix", type=str, default="grid_", help="Prefix for generated run_ids.")
+    parser.add_argument(
+        "--log-ckpt-runs",
+        nargs="*",
+        default=[],
+        help="Optional run_ids for which ~40 log-spaced checkpoints should be saved.",
+    )
     parser.add_argument("--dry-run", action="store_true", help="Print pending runs without running.")
     return parser.parse_args()
 
@@ -186,6 +199,8 @@ def main() -> None:
         workers=args.workers,
         threads_per_worker=args.threads_per_worker,
         device=args.device,
+        run_prefix=args.run_prefix,
+        log_ckpt_runs=set(args.log_ckpt_runs),
         dry_run=args.dry_run,
     )
 

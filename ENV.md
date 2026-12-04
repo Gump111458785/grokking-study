@@ -29,3 +29,11 @@
 | --- | --- | --- | --- | --- |
 | `smoke_cpu_s0` | `cpu` | 266.36 | 133.18 | ~3.70 小时 |
 | `smoke_mps_s0_r2` | `mps` | 58.72 | 29.36 | ~49 分钟 |
+| `smoke_cuda_s0` (`cad-v1`) | `cuda` (RTX 4090) | 17.28 | 8.64 | ~14 分钟（单跑） |
+
+## 远程 GPU 服务器环境（`cad-v1`，用于 Phase 2 网格扫描）
+
+- **主机**：`cad-v1`（Ubuntu Linux，`10.30.41.183:22085`）
+- **GPU**：NVIDIA GeForce RTX 4090（24,564 MiB VRAM，Driver `560.31.02`，CUDA `12.6`）
+- **Python 环境**：`/root/miniconda3/envs/qwen-sft/bin/python`（Python `3.11.18`）
+- **PyTorch**：`2.9.1+cu128`（`torch.cuda.is_available() == True`）
