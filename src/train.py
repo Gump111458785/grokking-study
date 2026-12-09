@@ -30,6 +30,9 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "dropout": 0.0,
     "optimizer": "adamw",
     "lr": 1e-3,
+    "lr_schedule": "constant",
+    "min_lr_ratio": 0.01,
+    "grad_clip_norm": None,
     "betas": [0.9, 0.98],
     "momentum": 0.9,
     "weight_decay": 1.0,
@@ -221,15 +224,35 @@ def run_training(cfg: dict[str, Any], run_id: str | None = None, allow_resume: b
 
     optimizer = build_optimizer(model, resolved_cfg)
     warmup_steps = int(resolved_cfg["warmup_steps"])
-    if warmup_steps > 0:
+    max_steps = int(resolved_cfg["max_steps"])
+    lr_schedule = str(resolved_cfg.get("lr_schedule", "constant")).lower()
+    min_lr_ratio = float(resolved_cfg.get("min_lr_ratio", 0.01))
+    grad_clip_norm = resolved_cfg.get("grad_clip_norm", None)
+    if grad_clip_norm is not None:
+        grad_clip_norm = float(grad_clip_norm)
+
+    if lr_schedule == "cosine":
+        def _cosine_lambda(s: int) -> float:
+            if warmup_steps > 0 and s < warmup_steps:
+                return float(s + 1) / float(warmup_steps)
+            denom = max(1, max_steps - warmup_steps)
+            progress = min(1.0, max(0.0, float(s - warmup_steps) / float(denom)))
+            return min_lr_ratio + 0.5 * (1.0 - min_lr_ratio) * (1.0 + math.cos(math.pi * progress))
+
         scheduler: torch.optim.lr_scheduler.LRScheduler | None = torch.optim.lr_scheduler.LambdaLR(
             optimizer,
-            lr_lambda=lambda s: min(1.0, float(s + 1) / float(warmup_steps)),
+            lr_lambda=_cosine_lambda,
         )
+    elif lr_schedule == "constant":
+        if warmup_steps > 0:
+            scheduler = torch.optim.lr_scheduler.LambdaLR(
+                optimizer,
+                lr_lambda=lambda s: min(1.0, float(s + 1) / float(warmup_steps)),
+            )
+        else:
+            scheduler = None
     else:
-        scheduler = None
-
-    max_steps = int(resolved_cfg["max_steps"])
+        raise ValueError(f"Unsupported lr_schedule: {lr_schedule}")
     eval_every = int(resolved_cfg["eval_every"])
     save_log_ckpts = bool(resolved_cfg.get("save_log_checkpoints", False))
     log_ckpt_steps = (
@@ -305,6 +328,8 @@ def run_training(cfg: dict[str, Any], run_id: str | None = None, allow_resume: b
             logits = model(train_x)[:, -1, :]
             loss = F.cross_entropy(logits, train_y)
             loss.backward()
+            if grad_clip_norm is not None and grad_clip_norm > 0.0:
+                torch.nn.utils.clip_grad_norm_(model.parameters(), grad_clip_norm)
             optimizer.step()
             if scheduler is not None:
                 scheduler.step()
@@ -376,6 +401,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--frac", type=float, default=None, help="Train fraction override.")
     parser.add_argument("--seed", type=int, default=None, help="Random seed override.")
     parser.add_argument("--lr", type=float, default=None, help="Learning rate override.")
+    parser.add_argument("--lr-schedule", type=str, default=None, choices=["constant", "cosine"], help="LR schedule.")
+    parser.add_argument("--min-lr-ratio", type=float, default=None, help="Minimum LR ratio for cosine schedule.")
+    parser.add_argument("--grad-clip-norm", type=float, default=None, help="Optional global gradient L2 clip norm.")
     parser.add_argument("--dropout", type=float, default=None, help="Dropout override.")
     parser.add_argument("--momentum", type=float, default=None, help="SGD momentum override.")
     parser.add_argument("--max-steps", type=int, default=None, help="Max training steps override.")
@@ -406,6 +434,9 @@ def main() -> None:
         "train_frac": args.frac,
         "seed": args.seed,
         "lr": args.lr,
+        "lr_schedule": args.lr_schedule,
+        "min_lr_ratio": args.min_lr_ratio,
+        "grad_clip_norm": args.grad_clip_norm,
         "dropout": args.dropout,
         "momentum": args.momentum,
         "max_steps": args.max_steps,
