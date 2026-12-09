@@ -1,0 +1,53 @@
+{
+  "n_paired_seeds": 3,
+  "missing_runs": [
+    "wd=1.0, seed=3",
+    "wd=3.0, seed=3",
+    "wd=1.0, seed=4",
+    "wd=3.0, seed=4",
+    "wd=1.0, seed=5",
+    "wd=3.0, seed=5",
+    "wd=1.0, seed=6",
+    "wd=3.0, seed=6",
+    "wd=1.0, seed=7",
+    "wd=3.0, seed=7",
+    "wd=1.0, seed=8",
+    "wd=3.0, seed=8",
+    "wd=1.0, seed=9",
+    "wd=3.0, seed=9"
+  ],
+  "pairs": [
+    {
+      "seed": 0,
+      "delta_wd1": 12400,
+      "delta_wd3": 6700,
+      "diff_wd3_minus_wd1": -5700
+    },
+    {
+      "seed": 1,
+      "delta_wd1": 15100,
+      "delta_wd3": 20500,
+      "diff_wd3_minus_wd1": 5400
+    },
+    {
+      "seed": 2,
+      "delta_wd1": 26600,
+      "delta_wd3": 23200,
+      "diff_wd3_minus_wd1": -3400
+    }
+  ],
+  "median_diff_wd3_minus_wd1": -3400,
+  "mean_diff_wd3_minus_wd1": -1233.33,
+  "bootstrap_95_ci_median": [
+    -5700,
+    5400
+  ],
+  "wilcoxon_two_sided": {
+    "n_nonzero": 3,
+    "w_plus": 2.0,
+    "w_minus": 4.0,
+    "w_stat": 2.0,
+    "p_value_exact": 0.75
+  },
+  "decision_alpha_0_05": "incomplete_seeds"
+}
