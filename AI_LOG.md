@@ -92,3 +92,20 @@
   - 无；全部数字均与 `scripts/verify_all_numbers.py` 核验结果一致。
 - **你是否修改或否决了 Agent 的方案 / 需要决定的事项**：
   - 应你要求由 Agent 代为完成文献笔记、理论判断定稿草稿以及课程报告与 AI 反思初稿；请你在提交课程报告前亲自对照原文 PDF 与 [REPORT_DRAFT.md](REPORT_DRAFT.md) 核验、调整并定稿。
+
+## 2026-12-09 · Phase 6：第三方审计、仓库架构升级与 S1–S6 工程脚手架
+
+- **做了什么**：
+  1. **第三方审查与问题识别**：引入外部审查对仓库数据、统计口径与理论论述做全面审计，发现四项关键问题：(a) 单一 `99%` 首次达标阈值掩盖了无衰减区的部分泛化（如 `wd=0, frac=0.6` 均值 `78.99%`）及 `6/67` 次达标后终态回落；(b) `frac=0.2` 仅 3 种子存在均值/中位数反转；(c) E5 中相对稀疏度 `S_5` 上升（`0.1107→0.4737`）与 Top-5 绝对范数下降（`593.77→21.30`）并行；(d) E1 基线（MPS）与网格（CUDA）存在硬件混杂，且 E5 `wd=0` CPU 重评估与 CUDA 原始日志相差 `+1/6586`（`0.006681` vs `0.006529`）。
+  2. **S1–S3 独立审计与三维诊断脚本**：新增纯标准库核验脚本 [scripts/audit_all_runs.py](scripts/audit_all_runs.py) 与三维分析脚本 [scripts/analyze_stability_and_thresh.py](scripts/analyze_stability_and_thresh.py)，在不修改原始 `results/summary.csv` 的前提下生成 `results/supplementary/audit_report.json`、`s2_grid_3d_metrics.csv`、`s2_stability_and_thresholds.json` 与 `s3_collapse_diagnostics.json`。
+  3. **S4 / S5 / S6a / S6b 补实验基础设施**：向后兼容地为 [src/train.py](src/train.py) 增加 `cosine` 学习率调度与 `grad_clip_norm` 开关；新增 [src/analysis/circuit_loss.py](src/analysis/circuit_loss.py)（Logits 层 2D DFT Restricted/Excluded Loss）、[scripts/eval_restricted_excluded.py](scripts/eval_restricted_excluded.py)、[scripts/run_supplementary_exps.py](scripts/run_supplementary_exps.py)（含 S6b 配对 Bootstrap 与精确双侧 Wilcoxon 检验）、[scripts/plot_supp_figures.py](scripts/plot_supp_figures.py)、`configs/supplementary/` 配置集与 [tests/test_supplementary.py](tests/test_supplementary.py)。
+  4. **仓库文档与历史隔离**：在 [REPORT_DRAFT.md](REPORT_DRAFT.md) 顶部添加历史归档横幅；升级 [README.md](README.md) 与 [REPRODUCE.md](REPRODUCE.md)，并在 [NOTES.md](NOTES.md) 末尾预留第 4 节供研究者本人手写一手文献精读与实验观察账本。
+- **可委托边界声明（明确保留给研究者本人的环节）**：
+  - AI 仅承担本阶段的数据审计脚手架、补充实验代码与仓库结构整理；**四篇原论文精读、CUDA 上执行 S4/S5/S6b 并解读结果、填写 [NOTES.md](NOTES.md) 第 4 节一手观察、以及从空白起草最终提交稿 `REPORT.md`** 均保留由研究者本人独立主导完成。
+
+## 2026-12-09 – 2026-12-29 · Phase 7：本人主导精读、补实验与独立撰稿（待本人持续追加）
+
+- `[ ]` 精读 Power [1]、Liu [2]、Nanda [3]、Kumar [4] 原文并在 `NOTES.md` 第 4 节记录读书笔记
+- `[ ]` 在 `.venv` 中渲染 S2/S3 补充图表并亲自核查 6 组回落曲线
+- `[ ]` 在 `cad-v1` 上运行 S4（3 runs）、S5（3 runs）、S6b（14 runs）及 S6a（Restricted/Excluded Loss）
+- `[ ]` 从空白独立撰写 `REPORT.md`（正文 5,500–5,900 字）并记录对应 Git Commit Hash 与最终 tag `v3.0-submission`
