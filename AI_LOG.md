@@ -109,3 +109,18 @@
 - `[ ]` 在 `.venv` 中渲染 S2/S3 补充图表并亲自核查 6 组回落曲线
 - `[ ]` 在 `cad-v1` 上运行 S4（3 runs）、S5（3 runs）、S6b（14 runs）及 S6a（Restricted/Excluded Loss）
 - `[ ]` 从空白独立撰写 `REPORT.md`（正文 5,500–5,900 字）并记录对应 Git Commit Hash 与最终 tag `v3.0-submission`
+
+## 2026-12-10 · 补充绘图（`supp_` 系列 4 张图）
+
+- **日期**：2026-12-10
+- **新增绘图脚本**：
+  - [scripts/plot_supp_final_acc_heatmap.py](scripts/plot_supp_final_acc_heatmap.py)
+  - [scripts/plot_supp_spike_zoom.py](scripts/plot_supp_spike_zoom.py)
+  - [scripts/plot_supp_speed_vs_dips.py](scripts/plot_supp_speed_vs_dips.py)
+  - [scripts/plot_supp_e5_absolute_spectrum.py](scripts/plot_supp_e5_absolute_spectrum.py)
+- **生成图文件清单**：
+  - `figures/supp_final_acc_heatmap.{pdf,png}`
+  - `figures/supp_spike_zoom.{pdf,png}`
+  - `figures/supp_speed_vs_dips.{pdf,png}`
+  - `figures/supp_e5_absolute_spectrum.{pdf,png}`
+- **说明**：未修改任何已有数据文件或已有图表；因当前仓库 `results/runs/` 下未保留 `.pt` 检查点文件，固定频率 `[4, 44, 13, 10, 41]` 额外曲线已跳过。
