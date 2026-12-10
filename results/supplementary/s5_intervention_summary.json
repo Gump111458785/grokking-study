@@ -1,0 +1,50 @@
+{
+  "grid_cuda2_wd1.0_frac0.7_s2": {
+    "t_train": 200,
+    "t_test": 900,
+    "delta": 700,
+    "grokked": true,
+    "final_train_acc": 0.32493168115615845,
+    "final_test_acc": 0.30782854557037354,
+    "final_step": 100000,
+    "min_test_acc_after_t_test": 0.1452355682849884,
+    "n_dips_below_0.9_after_t_test": 23,
+    "max_param_norm": 120.59253007753539
+  },
+  "s5_cosine_wd1.0_frac0.7_s2": {
+    "t_train": 200,
+    "t_test": 900,
+    "delta": 700,
+    "grokked": true,
+    "final_train_acc": 1.0,
+    "final_test_acc": 1.0,
+    "final_step": 100000,
+    "min_test_acc_after_t_test": 0.5161175727844238,
+    "n_dips_below_0.9_after_t_test": 6,
+    "max_param_norm": 120.59253007753539
+  },
+  "s5_lowlr_wd1.0_frac0.7_s2": {
+    "t_train": 300,
+    "t_test": 2800,
+    "delta": 2500,
+    "grokked": true,
+    "final_train_acc": 1.0,
+    "final_test_acc": 1.0,
+    "final_step": 100000,
+    "min_test_acc_after_t_test": 0.016294721513986588,
+    "n_dips_below_0.9_after_t_test": 5,
+    "max_param_norm": 120.59253007753539
+  },
+  "s5_gradclip_wd1.0_frac0.7_s2": {
+    "t_train": 200,
+    "t_test": 900,
+    "delta": 700,
+    "grokked": true,
+    "final_train_acc": 1.0,
+    "final_test_acc": 1.0,
+    "final_step": 100000,
+    "min_test_acc_after_t_test": 0.05278072878718376,
+    "n_dips_below_0.9_after_t_test": 8,
+    "max_param_norm": 120.59253007753539
+  }
+}

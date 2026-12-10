@@ -1,0 +1,19 @@
+{
+  "run_id": "s5_cosine_wd1.0_frac0.7_s2",
+  "status": "completed",
+  "device": "cuda",
+  "param_count": 422755,
+  "n_train": 6586,
+  "n_test": 2823,
+  "started_at": "2026-12-09T12:27:36.893127+00:00",
+  "completed_at": "2026-12-09T13:34:20.873815+00:00",
+  "wall_time_sec": 4003.960559261999,
+  "ms_per_step": 40.03960559261999,
+  "t_train": 200,
+  "t_test": 900,
+  "delta": 700,
+  "grokked": true,
+  "final_train_acc": 1.0,
+  "final_test_acc": 1.0,
+  "final_step": 100000
+}

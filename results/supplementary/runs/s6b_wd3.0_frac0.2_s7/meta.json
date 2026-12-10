@@ -1,0 +1,19 @@
+{
+  "run_id": "s6b_wd3.0_frac0.2_s7",
+  "status": "completed",
+  "device": "cuda",
+  "param_count": 422755,
+  "n_train": 1882,
+  "n_test": 7527,
+  "started_at": "2026-12-09T13:19:37.376126+00:00",
+  "completed_at": "2026-12-09T13:45:29.706812+00:00",
+  "wall_time_sec": 1552.3084137680007,
+  "ms_per_step": 15.523084137680007,
+  "t_train": 100,
+  "t_test": 9100,
+  "delta": 9000,
+  "grokked": true,
+  "final_train_acc": 0.9564293026924133,
+  "final_test_acc": 0.9452637434005737,
+  "final_step": 100000
+}

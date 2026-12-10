@@ -1,0 +1,19 @@
+{
+  "run_id": "s4_cuda_wd1.0_frac0.3_s1",
+  "status": "completed",
+  "device": "cuda",
+  "param_count": 422755,
+  "n_train": 2823,
+  "n_test": 6586,
+  "started_at": "2026-12-09T13:01:51.072229+00:00",
+  "completed_at": "2026-12-09T13:36:05.243526+00:00",
+  "wall_time_sec": 2054.1493469000006,
+  "ms_per_step": 20.541493469000006,
+  "t_train": 100,
+  "t_test": 3600,
+  "delta": 3500,
+  "grokked": true,
+  "final_train_acc": 1.0,
+  "final_test_acc": 1.0,
+  "final_step": 100000
+}
