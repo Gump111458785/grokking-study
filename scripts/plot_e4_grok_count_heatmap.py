@@ -68,7 +68,7 @@ def main() -> None:
     ax.set_yticklabels([f"{w:g}" for w in wds])
     ax.set_xlabel("训练集比例（frac）")
     ax.set_ylabel("权重衰减（weight_decay）")
-    ax.set_title("E4 各超参组合发生 Grokking 的种子数（100,000 步内测试准确率 ≥ 99%）")
+    ax.set_title("各超参组合发生 Grokking 的种子数（100,000 步内测试准确率 ≥ 99%）")
 
     cbar = fig.colorbar(im, ax=ax, ticks=[0, 1, 2, 3], pad=0.03)
     cbar.set_label("成功 grokking 的种子数")

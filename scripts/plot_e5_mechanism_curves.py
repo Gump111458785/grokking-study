@@ -100,7 +100,7 @@ def main() -> None:
         if delay["t_test"] is not None:
             axes[0, col].text(delay["t_test"] * 1.12, 0.55, f"t_test={delay['t_test']}", fontsize=8, color="#059669")
 
-    fig.suptitle("E5 机制对照轨迹：测试准确率、参数 L2 范数、傅里叶稀疏度与训练损失（frac = 0.3, seed = 0）", fontsize=12, y=1.01)
+    fig.suptitle("机制对照轨迹：测试准确率、参数 L2 范数、傅里叶稀疏度与训练损失（frac = 0.3，种子 0）", fontsize=12, y=1.01)
     fig.tight_layout()
 
     pdf_path, png_path = save_figure(fig, Path(args.out_stem))

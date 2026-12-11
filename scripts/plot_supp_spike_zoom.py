@@ -40,6 +40,11 @@ def main() -> None:
     print(f"{rid_main}: t_train={delay_main['t_train']}, t_test={delay_main['t_test']}, delta={delay_main['delta']}")
     print(f"{rid_nogrok}: t_train={delay_nogrok['t_train']}, t_test={delay_nogrok['t_test']}, delta={delay_nogrok['delta']}")
 
+    label_map = {
+        rid_main: "wd = 1.0，frac = 0.7，种子 2",
+        rid_nogrok: "wd = 0.0，frac = 0.7，种子 0",
+    }
+
     fig, axes = plt.subplots(2, 2, figsize=(12.2, 8.2))
     axes_flat = axes.ravel()
 
@@ -88,7 +93,7 @@ def main() -> None:
         ax.set_ylim(-0.03, 1.04)
         ax.set_xlabel("训练步数")
         ax.set_ylabel("准确率")
-        ax.set_title(f"{tag} {rid} (step {s_min}–{s_max})")
+        ax.set_title(f"{tag} {label_map.get(rid, rid)} (step {s_min}–{s_max})")
         ax.legend(loc="lower left", fontsize=8, frameon=True)
 
         n_lt95 = sum(1 for v in te_acc if v < 0.95)

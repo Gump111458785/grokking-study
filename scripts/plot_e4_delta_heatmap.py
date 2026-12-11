@@ -112,7 +112,7 @@ def main() -> None:
     ax.set_yticklabels([f"{w:g}" for w in wds])
     ax.set_xlabel("训练集比例（frac）")
     ax.set_ylabel("权重衰减（weight_decay）")
-    ax.set_title("E4 Grokking 延迟 Δ 中位数相图（灰色斜线格为未发生 grokking）")
+    ax.set_title("Grokking 延迟 Δ 中位数相图（灰色斜线格为未发生 grokking）")
 
     cbar = fig.colorbar(im, ax=ax, pad=0.03)
     cbar.set_label("延迟步数 Δ 中位数（对数色标）")

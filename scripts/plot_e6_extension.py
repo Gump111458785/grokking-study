@@ -66,8 +66,8 @@ def main() -> None:
     div_grp = _load_group(runs_dir, [f"ext_div_wd1.0_frac0.3_s{s}" for s in (0, 1, 2)])
 
     groups = [
-        ("模加法 a + b (E1 基线)", add_grp, "#1d4ed8"),
-        ("模除法 a ÷ b (E6 延伸)", div_grp, "#d97706"),
+        ("模加法 a + b（基线）", add_grp, "#1d4ed8"),
+        ("模除法 a ÷ b（扩展）", div_grp, "#d97706"),
     ]
 
     fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.5))
@@ -103,7 +103,7 @@ def main() -> None:
     ax_loss.set_title("训练与测试损失对比")
     ax_loss.legend(loc="lower left", frameon=True, fontsize=8)
 
-    fig.suptitle("E6 延伸实验：模除法 (a ÷ b mod 97) 与基线模加法对比（wd = 1.0, frac = 0.3, 3 种子）", fontsize=12, y=1.02)
+    fig.suptitle("模除法（a ÷ b mod 97）与基线模加法对比（wd = 1.0，frac = 0.3，3 个随机种子）", fontsize=12, y=1.02)
     fig.tight_layout()
 
     pdf_path, png_path = save_figure(fig, Path(args.out_stem))

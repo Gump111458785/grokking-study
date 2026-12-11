@@ -57,7 +57,7 @@ def main() -> None:
 
     ax_top.set_yscale("log")
     ax_top.set_ylabel("Embedding 离散傅里叶范数（对数坐标）")
-    ax_top.set_title("E5 绝对傅里叶范数分解与相对稀疏度轨迹（实线 wd=1.0，虚线 wd=0.0）")
+    ax_top.set_title("绝对傅里叶范数分解与相对稀疏度轨迹（实线 wd = 1.0，虚线 wd = 0.0）")
     ax_top.legend(
         loc="lower left",
         ncol=2,

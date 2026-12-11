@@ -74,7 +74,7 @@ def main() -> None:
     ax_loss.set_title("训练与测试损失曲线")
     ax_loss.legend(loc="lower left", frameon=True, fontsize=8, ncol=1)
 
-    fig.suptitle("E1 基线实验学习曲线（wd = 1.0, 训练比例 = 0.3, 3 个随机种子）", fontsize=12, y=1.02)
+    fig.suptitle("基线实验学习曲线（wd = 1.0，frac = 0.3，3 个随机种子）", fontsize=12, y=1.02)
     fig.tight_layout()
 
     pdf_path, png_path = save_figure(fig, Path(args.out_stem))

@@ -60,7 +60,7 @@ def main() -> None:
             fontsize=10,
         )
 
-    fig.suptitle("E5 训练结束时数字 Token Embedding 的离散傅里叶频谱对比（p = 97）", fontsize=12, y=1.03)
+    fig.suptitle("训练结束时数字 Token Embedding 的离散傅里叶频谱对比（p = 97）", fontsize=12, y=1.03)
     fig.tight_layout()
 
     pdf_path, png_path = save_figure(fig, Path(args.out_stem))
